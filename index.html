@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Браузерная игра-лабиринт: пройди 5 уровней и найди выход." />
+    <title>Лабиринт — 5 уровней</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title">
+          <h1>Лабиринт</h1>
+          <p class="subtitle">Управление: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</p>
+        </div>
+
+        <div class="hud">
+          <div class="hud__item">
+            <span class="hud__label">Уровень</span>
+            <span id="hudLevel" class="hud__value">1</span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Монеты</span>
+            <span id="hudCoins" class="hud__value">0/0</span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Ходы</span>
+            <span id="hudMoves" class="hud__value">0</span>
+          </div>
+          <div class="hud__item">
+            <span class="hud__label">Время</span>
+            <span id="hudTime" class="hud__value">00:00</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="boardWrap">
+          <div id="board" class="board" aria-label="Игровое поле лабиринта"></div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel__block">
+            <h2>Цель</h2>
+            <p>
+              Собери все монеты на уровне — только после этого откроется выход. Затем дойди до выхода
+              (он подсвечен).
+            </p>
+          </div>
+
+          <div class="panel__block">
+            <h2>Кнопки</h2>
+            <div class="buttons">
+              <button id="btnRestart" class="btn" type="button">Перезапустить уровень</button>
+              <button id="btnPrev" class="btn btn--ghost" type="button">Предыдущий</button>
+              <button id="btnNext" class="btn btn--ghost" type="button">Следующий</button>
+            </div>
+          </div>
+
+          <div class="panel__block">
+            <h2>Подсказка</h2>
+            <p class="hint">
+              Если застрял: попробуй двигаться вдоль стен (правило “правой руки”) — оно часто помогает
+              в лабиринтах.
+            </p>
+          </div>
+
+          <div class="panel__block controls">
+            <h2>Мобильные кнопки</h2>
+            <div class="dpad" aria-label="Кнопки управления">
+              <button class="dpad__btn" data-dir="up" type="button">▲</button>
+              <div class="dpad__row">
+                <button class="dpad__btn" data-dir="left" type="button">◀</button>
+                <button class="dpad__btn" data-dir="down" type="button">▼</button>
+                <button class="dpad__btn" data-dir="right" type="button">▶</button>
+              </div>
+            </div>
+            <p class="hint hint--small">На ПК удобнее клавиатура, но кнопки тоже работают.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">Уровень пройден!</h2>
+        <p id="modalText" class="modal__text"></p>
+        <div class="modal__actions">
+          <button id="btnModalNext" class="btn" type="button">Следующий уровень</button>
+          <button id="btnModalClose" class="btn btn--ghost" type="button">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./levels.js"></script>
+    <script src="./game.js"></script>
+  </body>
+</html>
+
